@@ -7,6 +7,7 @@ import PrivateDashboard from './pages/PrivateDashboard';
 import PublicProfile from './pages/PublicProfile';
 import ProjectDetail from './pages/ProjectDetail';
 import SearchResults from './pages/SearchResults';
+import InitiateProject from './pages/InitiateProject';
 
 function App() {
   return (
@@ -20,6 +21,7 @@ function App() {
             <Route path="/projects" element={<Dashboard />} />
             <Route path="/projects/:projectId" element={<ProjectDetail />} />
             <Route path="/search" element={<SearchResults />} />
+            <Route path="/projects/new" element={<InitiateProject />} />
             
             {/* Profile routes */}
             <Route path="/profile/setup" element={<Onboarding />} />
