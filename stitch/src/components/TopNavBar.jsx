@@ -24,7 +24,7 @@ const TopNavBar = () => {
     <nav className="sticky top-0 z-50 bg-background/80 backdrop-blur-md border-b border-border/50 h-16 w-full px-8 md:px-16 flex justify-between items-center">
       <div className="flex items-center gap-12">
         {/* Brand Logo */}
-        <NavLink to="/" className="font-display font-black italic text-2xl text-white tracking-tighter">
+        <NavLink to="/feed" className="font-display font-black italic text-2xl text-white tracking-tighter">
           VSEARCH
         </NavLink>
 
@@ -44,7 +44,7 @@ const TopNavBar = () => {
                 <>
                   {link.name}
                   {isActive && (
-                    <div className="absolute bottom-0 left-0 right-0 h-[2px] bg-primary"></div>
+                    <div className="absolute bottom-0 left-0 right-0 h-[2px] bg-[#1946b0]"></div>
                   )}
                 </>
               )}

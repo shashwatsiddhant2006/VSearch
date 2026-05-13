@@ -5,6 +5,13 @@ import ProjectCard from '../components/ProjectCard';
 /* ── All projects with category mapping ─────────────────────────────────── */
 const ALL_PROJECTS = [
   {
+    title: 'NeuralLink Protocol',
+    description: 'A decentralized infrastructure for cross-chain identity verification using zero-knowledge proofs.',
+    tags: ['Web3', 'ZKProofs', 'Rust'],
+    icon: 'hub',
+    category: 'Web3',
+  },
+  {
     title: 'NeuralNexus Core',
     description: 'An open-source distributed training engine for large scale transformer models using Rust and WASM.',
     tags: ['AI', 'ML', 'Rust'],
@@ -71,7 +78,7 @@ const ALL_PROJECTS = [
 
 const CATEGORIES = ['Frontend Dev', 'Backend/Rust', 'AI/ML', 'Web3', 'Design Systems', 'Data Science'];
 
-/* ── Suggestion engine: returns titles + tags matching the query ─────────── */
+/* ── Suggestion engine ───────────────────────────────────────────────────── */
 const getSuggestions = (query, projects) => {
   if (!query.trim()) return [];
   const q = query.toLowerCase();
@@ -101,7 +108,6 @@ const Dashboard = () => {
 
   const suggestions = useMemo(() => getSuggestions(query, ALL_PROJECTS), [query]);
 
-  /* Toggle a category on/off */
   const toggleCategory = (cat) => {
     setActiveCategories(prev => {
       const next = new Set(prev);
@@ -110,7 +116,6 @@ const Dashboard = () => {
     });
   };
 
-  /* Apply a suggestion or the current query text */
   const applySearch = (term) => {
     setAppliedQuery(term);
     setQuery(term);
@@ -128,7 +133,6 @@ const Dashboard = () => {
     setShowSuggestions(false);
   };
 
-  /* Filter logic: category AND/OR text search */
   const filteredProjects = useMemo(() => {
     const q = appliedQuery.toLowerCase().trim();
     return ALL_PROJECTS.filter(p => {
@@ -224,7 +228,6 @@ const Dashboard = () => {
               </button>
             );
           })}
-          {/* Clear all filters */}
           {isFiltering && (
             <button
               onClick={() => { setActiveCategories(new Set()); clearSearch(); }}
@@ -267,7 +270,6 @@ const Dashboard = () => {
             ))}
           </div>
         ) : (
-          /* Empty state */
           <div className="flex flex-col items-center justify-center py-24 gap-4 text-center">
             <span className="material-symbols-outlined text-6xl text-gray-700">search_off</span>
             <h3 className="font-display font-bold text-xl text-gray-400">No projects match your filters</h3>
