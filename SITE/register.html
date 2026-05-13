@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Stitch - Onboarding Step 1</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&amp;family=Manrope:wght@400;500;600;700&amp;family=Space+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "on-secondary-container": "#a8b5d1",
+                        "error": "#ffb4ab",
+                        "primary-fixed": "#dbe1ff",
+                        "surface-container-highest": "#35343a",
+                        "tertiary": "#b8c3ff",
+                        "secondary": "#b9c7e3",
+                        "on-tertiary-fixed": "#001356",
+                        "on-primary-fixed-variant": "#083da8",
+                        "on-error": "#690005",
+                        "on-tertiary": "#002388",
+                        "primary-container": "#1946b0",
+                        "on-surface": "#e4e1e9",
+                        "background": "#131318",
+                        "surface-container": "#1f1f25",
+                        "secondary-container": "#3a475e",
+                        "surface-container-lowest": "#0e0e13",
+                        "surface-container-low": "#1b1b20",
+                        "on-secondary-fixed": "#0e1c31",
+                        "on-secondary": "#243147",
+                        "surface-variant": "#35343a",
+                        "on-surface-variant": "#c4c6d5",
+                        "inverse-on-surface": "#303036",
+                        "tertiary-fixed": "#dde1ff",
+                        "on-primary-container": "#acbeff",
+                        "surface": "#131318",
+                        "inverse-surface": "#e4e1e9",
+                        "secondary-fixed-dim": "#b9c7e3",
+                        "tertiary-container": "#003bd1",
+                        "on-primary-fixed": "#00174d",
+                        "inverse-primary": "#2f57c1",
+                        "tertiary-fixed-dim": "#b8c3ff",
+                        "secondary-fixed": "#d6e3ff",
+                        "surface-container-high": "#2a292f",
+                        "on-tertiary-fixed-variant": "#0035be",
+                        "error-container": "#93000a",
+                        "on-primary": "#00297a",
+                        "on-error-container": "#ffdad6",
+                        "surface-tint": "#b5c4ff",
+                        "on-background": "#e4e1e9",
+                        "outline-variant": "#434653",
+                        "outline": "#8e909e",
+                        "on-tertiary-container": "#b1bdff",
+                        "surface-bright": "#39383e",
+                        "on-secondary-fixed-variant": "#3a475e",
+                        "primary-fixed-dim": "#b5c4ff",
+                        "surface-dim": "#131318",
+                        "primary": "#b5c4ff"
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    spacing: {
+                        "md": "16px",
+                        "unit": "4px",
+                        "xs": "4px",
+                        "margin-mobile": "16px",
+                        "margin-desktop": "64px",
+                        "sm": "8px",
+                        "lg": "24px",
+                        "xl": "40px",
+                        "gutter": "24px"
+                    },
+                    fontFamily: {
+                        "headline": ["Space Grotesk", "sans-serif"],
+                        "display": ["Space Grotesk", "sans-serif"],
+                        "body": ["Manrope", "sans-serif"],
+                        "label": ["Manrope", "sans-serif"],
+                        "body-md": ["Manrope"],
+                        "label-md": ["Space Grotesk"]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .material-symbols-outlined.fill {
+            font-variation-settings: 'FILL' 1;
+        }
+        /* Custom scrollbar for dark theme */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #131318; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #2a292f; 
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #35343a; 
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body h-screen flex flex-col overflow-hidden">
+<!-- TopNavBar -->
+<nav class="bg-black font-body text-sm sticky top-0 z-50 border-b border-outline-variant/10 flex justify-between items-center h-16 w-full px-16 shrink-0">
+<div class="flex items-center gap-10">
+<a class="font-black italic text-2xl text-white tracking-tighter" href="#">VSEARCH</a>
+<div class="hidden md:flex gap-6 items-center h-full">
+<a class="text-on-surface-variant hover:text-white transition-colors py-5" href="#">Feed</a>
+<div class="relative flex items-center h-full">
+<a class="text-white py-5" href="#">Projects</a>
+<div class="absolute bottom-0 left-0 right-0 h-0.5 bg-primary-container"></div>
+</div>
+<a class="text-on-surface-variant hover:text-white transition-colors py-5" href="#">Community</a>
+<a class="text-on-surface-variant hover:text-white transition-colors py-5" href="#">About</a>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<div class="relative flex items-center">
+<span class="material-symbols-outlined absolute left-3 text-on-surface-variant text-lg">search</span>
+<input class="bg-surface-container border-none rounded-full py-1.5 pl-10 pr-4 w-64 text-sm text-on-surface placeholder:text-on-surface-variant focus:ring-1 focus:ring-primary-container transition-all" placeholder="Search Projects..." type="text"/>
+</div>
+<button class="text-on-surface-variant hover:text-white transition-colors p-1">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="text-on-surface-variant hover:text-white transition-colors p-1">
+<span class="material-symbols-outlined">settings</span>
+</button>
+<div class="relative w-8 h-8 rounded-full overflow-hidden border border-outline-variant/30 ml-1">
+<img alt="User avatar" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB2dBHgn-jAqu_fQmJTn21O-osJGIulpFI--2rJfRB3i_1GRji_oAMBA49nU7lnjwhr7JOJZoXF-pQSWpUd4lmRvRQL05G88WC4fRY_OchLQNe3KFoENKYtBSmoxvCIcBsAE7NVf5UsVmrIg4BWxeTd3X_DAHjs87bNiAJg8F_Uk8s1fsJzvto8snWYAd7aII0nDjtJI4vu37-MiXFuHvwSiQn14IVRk0cC4t8ArIjdtJejrakNp4LJ1loqbrH5xBpJEEnFw_phA0R9"/>
+</div>
+</div>
+</nav>
+<!-- Main Content -->
+<div class="flex flex-1 min-h-0">
+<!-- Left Pane: Branding & Value Prop -->
+<div class="hidden lg:flex w-5/12 bg-surface-container-lowest p-12 flex-col items-start justify-center relative overflow-hidden">
+<!-- Background Ambient Element (Subtle Gradient) -->
+<div class="absolute inset-0 bg-gradient-to-br from-primary-container/10 to-transparent pointer-events-none"></div>
+<!-- Centered Content Wrapper -->
+<div class="space-y-6 relative z-10">
+<div class="max-w-lg">
+<h1 class="font-display text-5xl font-bold tracking-tight leading-tight mb-6">
+            Connect.<br/>
+            Collaborate.<br/>
+            <span class="text-primary-fixed-dim">Create.</span>
+        </h1>
+<p class="text-on-surface-variant text-lg leading-relaxed">
+            Every great project starts here. Tell us who you are.
+        </p>
+</div>
+</div>
+<!-- Progress Indicator (pinned to bottom) -->
+<div class="absolute bottom-12 left-12 flex gap-3 z-10">
+<div class="h-1 w-12 bg-primary-fixed-dim rounded-full"></div>
+<div class="h-1 w-12 bg-surface-variant rounded-full"></div>
+</div>
+</div>
+<!-- Right Pane: Form Area -->
+<div class="w-full lg:w-7/12 bg-surface p-8 md:p-12 lg:p-16 relative flex flex-col justify-center">
+<div class="max-w-2xl mx-auto w-full space-y-12">
+<!-- Step Header -->
+<div class="space-y-2">
+<p class="font-body text-sm font-medium text-primary tracking-wide uppercase">Step 1 of 2</p>
+<h2 class="font-display text-4xl font-bold tracking-tight text-on-surface">Choose your path. Build the future.</h2>
+</div>
+<form class="space-y-10">
+<!-- Role Selection (Cards) -->
+<fieldset>
+<legend class="font-label text-sm font-medium text-on-surface-variant mb-4">Who are you?</legend>
+<div class="grid grid-cols-3 gap-4">
+<!-- Active Card (Student) -->
+<label class="cursor-pointer relative">
+<input checked="" class="peer sr-only" name="role" type="radio" value="student"/>
+<div class="flex flex-col items-center justify-center p-4 h-24 rounded-lg bg-surface-container-low border border-outline-variant/15 peer-checked:bg-surface-container-high peer-checked:border-primary/50 transition-all">
+<span class="material-symbols-outlined text-primary-fixed-dim mb-2 text-2xl">school</span>
+<span class="text-sm font-medium text-on-surface">Student</span>
+</div>
+</label>
+<!-- Inactive Card (Teacher) -->
+<label class="cursor-pointer relative">
+<input class="peer sr-only" name="role" type="radio" value="teacher"/>
+<div class="flex flex-col items-center justify-center p-4 h-24 rounded-lg bg-surface-container-lowest border border-transparent hover:bg-surface-container-low transition-all">
+<span class="material-symbols-outlined text-on-surface-variant mb-2 text-2xl">local_library</span>
+<span class="text-sm font-medium text-on-surface-variant">Teacher</span>
+</div>
+</label>
+<!-- Inactive Card (Alumni) -->
+<label class="cursor-pointer relative">
+<input class="peer sr-only" name="role" type="radio" value="alumni"/>
+<div class="flex flex-col items-center justify-center p-4 h-24 rounded-lg bg-surface-container-lowest border border-transparent hover:bg-surface-container-low transition-all">
+<span class="material-symbols-outlined text-on-surface-variant mb-2 text-2xl">workspace_premium</span>
+<span class="text-sm font-medium text-on-surface-variant">Alumni</span>
+</div>
+</label>
+</div>
+</fieldset>
+<!-- Input Fields -->
+<div class="space-y-3">
+<label class="font-label text-sm font-medium text-on-surface-variant block" for="regNumber">College Registration Number</label>
+<input class="w-full bg-surface-container-lowest border-b border-outline-variant focus:border-primary text-on-surface p-4 rounded-t-sm focus:ring-0 transition-colors" id="regNumber" placeholder="e.g., 21BCE0001" type="text"/>
+</div>
+<div class="space-y-3">
+<label class="font-label text-sm font-medium text-on-surface-variant block" for="password">Password</label>
+<input class="w-full bg-surface-container-lowest border-b border-outline-variant focus:border-primary text-on-surface p-4 rounded-t-sm focus:ring-0 transition-colors" id="password" placeholder="••••••••" type="password"/>
+</div>
+<!-- Action Button -->
+<div class="pt-8 flex items-center justify-between">
+<div></div>
+<a href="details.html" class="bg-primary-container text-on-primary hover:bg-primary-container/90 transition-colors px-8 py-4 rounded-md font-display font-semibold tracking-wide flex items-center gap-2 relative overflow-hidden group no-underline">
+<span class="relative z-10">Continue to Profile</span>
+<span class="material-symbols-outlined relative z-10 text-[20px] group-hover:translate-x-1 transition-transform">arrow_forward</span>
+<div class="absolute inset-0 bg-gradient-to-r from-transparent to-black/10 z-0"></div>
+</a>
+</div>
+</form>
+</div>
+</div>
+</div>
+</body></html>
