@@ -61,7 +61,7 @@ The project team has successfully completed several foundational phases to trans
 
 ## 👨‍💻 Team
 
-- **Arnav Semwal** – Problem Statement & Pitch Refinement, Landing Page Wireframes
+- **Arnav Semwal** – Project Idea & Foundation. Set up the initial tech stack, plus UI/UX Design & Frontend Engineering (Landing Page, Project Description, Login/Register flows, and Chat boxes).
 - **Anushka Srivastava** – UI/UX Design & Frontend Engineering (Join, Search, & Initiate Project pages)
 - **Suyash Srivastava** – Backend Development & Architecture Research
 - **Shashwat Siddhant** – Backend Development & Architecture Research
