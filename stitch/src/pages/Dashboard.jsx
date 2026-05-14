@@ -1,288 +1,251 @@
-import React, { useState, useMemo } from 'react';
+import React from 'react';
 import { useNavigate } from 'react-router-dom';
-import ProjectCard from '../components/ProjectCard';
-
-/* ── All projects with category mapping ─────────────────────────────────── */
-const ALL_PROJECTS = [
-  {
-    title: 'NeuralNexus Core',
-    description: 'An open-source distributed training engine for large scale transformer models using Rust and WASM.',
-    tags: ['AI', 'ML', 'Rust'],
-    icon: 'psychology',
-    category: 'AI/ML',
-  },
-  {
-    title: 'Vortex UI Framework',
-    description: 'The definitive design system for high-performance dashboard interfaces with built-in accessibility.',
-    tags: ['UI', 'Design', 'React'],
-    icon: 'grid_view',
-    category: 'Design Systems',
-  },
-  {
-    title: 'EtherFlow Protocol',
-    description: 'A decentralized liquidity layer for multi-chain assets with zero-knowledge proof verification.',
-    tags: ['Web3', 'ZKProofs', 'DeFi'],
-    icon: 'account_balance_wallet',
-    category: 'Web3',
-  },
-  {
-    title: 'Blaze DB',
-    description: 'Ultra-fast key-value store optimized for modern SSD architectures and non-volatile memory.',
-    tags: ['Database', 'Low-Level', 'C++'],
-    icon: 'database',
-    category: 'Backend/Rust',
-  },
-  {
-    title: 'EcoSync Analytics',
-    description: 'Real-time carbon tracking API for corporate infrastructure and supply chain management.',
-    tags: ['Data', 'API', 'Node.js'],
-    icon: 'eco',
-    category: 'Data Science',
-  },
-  {
-    title: 'Sentinel OS',
-    description: 'A security-hardened microkernel for edge computing and critical IoT infrastructure.',
-    tags: ['Security', 'IoT', 'C'],
-    icon: 'shield',
-    category: 'Backend/Rust',
-  },
-  {
-    title: 'VortexCSS',
-    description: 'A next-gen utility-first CSS framework with design token support and component primitives.',
-    tags: ['CSS', 'Frontend', 'Design'],
-    icon: 'palette',
-    category: 'Frontend Dev',
-  },
-  {
-    title: 'OpenChain Explorer',
-    description: 'A real-time blockchain explorer and analytics dashboard for multi-chain DeFi protocols.',
-    tags: ['Web3', 'React', 'Analytics'],
-    icon: 'explore',
-    category: 'Web3',
-  },
-  {
-    title: 'PulseML',
-    description: 'An ML model serving platform with auto-scaling, A/B testing, and drift detection built-in.',
-    tags: ['AI', 'Python', 'Infrastructure'],
-    icon: 'monitoring',
-    category: 'AI/ML',
-  },
-];
-
-const CATEGORIES = ['Frontend Dev', 'Backend/Rust', 'AI/ML', 'Web3', 'Design Systems', 'Data Science'];
-
-/* ── Suggestion engine: returns titles + tags matching the query ─────────── */
-const getSuggestions = (query, projects) => {
-  if (!query.trim()) return [];
-  const q = query.toLowerCase();
-  const seen = new Set();
-  const results = [];
-  projects.forEach(p => {
-    if (p.title.toLowerCase().includes(q) && !seen.has(p.title)) {
-      seen.add(p.title);
-      results.push({ type: 'project', label: p.title, icon: 'folder_open' });
-    }
-    p.tags.forEach(tag => {
-      if (tag.toLowerCase().includes(q) && !seen.has(tag)) {
-        seen.add(tag);
-        results.push({ type: 'tag', label: tag, icon: 'label' });
-      }
-    });
-  });
-  return results.slice(0, 6);
-};
 
 const Dashboard = () => {
   const navigate = useNavigate();
-  const [query, setQuery] = useState('');
-  const [activeCategories, setActiveCategories] = useState(new Set());
-  const [showSuggestions, setShowSuggestions] = useState(false);
-  const [appliedQuery, setAppliedQuery] = useState('');
-
-  const suggestions = useMemo(() => getSuggestions(query, ALL_PROJECTS), [query]);
-
-  /* Toggle a category on/off */
-  const toggleCategory = (cat) => {
-    setActiveCategories(prev => {
-      const next = new Set(prev);
-      next.has(cat) ? next.delete(cat) : next.add(cat);
-      return next;
-    });
-  };
-
-  /* Apply a suggestion or the current query text */
-  const applySearch = (term) => {
-    setAppliedQuery(term);
-    setQuery(term);
-    setShowSuggestions(false);
-  };
-
-  const handleSearchKeyDown = (e) => {
-    if (e.key === 'Enter') applySearch(query);
-    if (e.key === 'Escape') setShowSuggestions(false);
-  };
-
-  const clearSearch = () => {
-    setQuery('');
-    setAppliedQuery('');
-    setShowSuggestions(false);
-  };
-
-  /* Filter logic: category AND/OR text search */
-  const filteredProjects = useMemo(() => {
-    const q = appliedQuery.toLowerCase().trim();
-    return ALL_PROJECTS.filter(p => {
-      const matchesCategory =
-        activeCategories.size === 0 || activeCategories.has(p.category);
-      const matchesQuery =
-        !q ||
-        p.title.toLowerCase().includes(q) ||
-        p.description.toLowerCase().includes(q) ||
-        p.tags.some(t => t.toLowerCase().includes(q));
-      return matchesCategory && matchesQuery;
-    });
-  }, [activeCategories, appliedQuery]);
-
-  const isFiltering = activeCategories.size > 0 || appliedQuery.length > 0;
 
   return (
-    <div className="max-w-7xl mx-auto px-8 md:px-16 py-12">
-      {/* ── Hero ─────────────────────────────────────────────────────────── */}
-      <section className="flex flex-col items-center text-center mb-16">
-        <h1 className="text-5xl md:text-7xl font-display font-black text-white tracking-tighter mb-8 max-w-3xl leading-tight">
-          Join a Project
-        </h1>
-
-        {/* Search bar with suggestions dropdown */}
-        <div className="relative w-full max-w-3xl group">
-          <div className="absolute inset-0 bg-primary blur-3xl opacity-10 group-focus-within:opacity-20 transition-opacity pointer-events-none rounded-full" />
-          <div className="relative flex items-center bg-surface border border-primary/20 rounded-full px-6 py-4 transition-all focus-within:ring-2 focus-within:ring-primary/20">
-            <span className="material-symbols-outlined text-accent mr-4 shrink-0">search</span>
-            <input
-              type="text"
-              value={query}
-              onChange={e => { setQuery(e.target.value); setShowSuggestions(true); }}
-              onKeyDown={handleSearchKeyDown}
-              onFocus={() => setShowSuggestions(true)}
-              onBlur={() => setTimeout(() => setShowSuggestions(false), 150)}
-              placeholder="Search by title, skill, or tag…"
-              className="bg-transparent border-none focus:ring-0 text-white text-lg w-full placeholder:text-gray-500"
-            />
-            {query && (
-              <button onClick={clearSearch} className="ml-2 text-gray-500 hover:text-white transition-colors shrink-0">
-                <span className="material-symbols-outlined text-lg">close</span>
-              </button>
-            )}
-            <button
-              onMouseDown={() => applySearch(query)}
-              className="ml-4 shrink-0 bg-primary text-white text-sm font-semibold px-5 py-2 rounded-full hover:shadow-glow transition-all active:scale-95"
-            >
-              Search
-            </button>
-          </div>
-
-          {/* Suggestion dropdown */}
-          {showSuggestions && suggestions.length > 0 && (
-            <div className="absolute left-0 right-0 top-full mt-2 bg-surface border border-border rounded-2xl overflow-hidden shadow-[0_16px_48px_rgba(0,0,0,0.6)] z-30">
-              <p className="text-[10px] uppercase tracking-widest text-gray-500 px-5 pt-4 pb-1 font-display">
-                Suggestions
-              </p>
-              {suggestions.map((s, i) => (
-                <button
-                  key={i}
-                  onMouseDown={() => applySearch(s.label)}
-                  className="w-full flex items-center gap-4 px-5 py-3 text-sm text-left hover:bg-primary/10 transition-colors group"
-                >
-                  <span className="material-symbols-outlined text-base text-gray-500 group-hover:text-primary transition-colors">
-                    {s.icon}
-                  </span>
-                  <span className="text-white font-medium">{s.label}</span>
-                  <span className="ml-auto text-[10px] uppercase tracking-wider text-gray-600 group-hover:text-primary/60">
-                    {s.type}
-                  </span>
-                </button>
-              ))}
+    <div className="pt-16 max-w-[1440px] mx-auto flex gap-6 px-8 relative">
+      {/* Left Sidebar: Missions & Controls */}
+      <aside className="hidden lg:flex flex-col sticky top-16 h-[calc(100vh-4rem)] w-64 p-4 space-y-6 bg-[#0E0E13] border-r border-white/5 overflow-y-auto">
+        <div className="space-y-3">
+          <button className="w-full py-3 px-4 bg-primary-container text-white rounded-lg font-headline font-bold text-sm tracking-wide transition-all hover:brightness-110 active:scale-95">
+            Discover Projects
+          </button>
+          <button 
+            onClick={() => navigate('/projects/new')}
+            className="w-full py-3 px-4 border border-outline-variant/30 text-primary rounded-lg font-headline font-bold text-sm tracking-wide transition-all hover:bg-white/5 active:scale-95">
+            Initiate Project&nbsp;
+          </button>
+        </div>
+        <div className="space-y-4">
+          <div className="space-y-3 mt-4">
+            <span className="text-[10px] uppercase tracking-widest text-slate-500 font-bold px-4">Active Projects</span>
+            <div className="space-y-1 px-2">
+              <div 
+                onClick={() => navigate('/projects/1')}
+                className="group cursor-pointer flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-white/5 transition-colors">
+                <div className="w-1.5 h-1.5 rounded-full bg-primary"></div>
+                <span className="text-xs font-medium text-slate-300 group-hover:text-white transition-colors">Orbit UI Launch</span>
+              </div>
+              <div 
+                onClick={() => navigate('/projects/2')}
+                className="group cursor-pointer flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-white/5 transition-colors">
+                <div className="w-1.5 h-1.5 rounded-full bg-slate-600"></div>
+                <span className="text-xs font-medium text-slate-300 group-hover:text-white transition-colors">Rust Engine Optimizations</span>
+              </div>
+              <div 
+                onClick={() => navigate('/projects/3')}
+                className="group cursor-pointer flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-white/5 transition-colors">
+                <div className="w-1.5 h-1.5 rounded-full bg-slate-600"></div>
+                <span className="text-xs font-medium text-slate-300 group-hover:text-white transition-colors">Brand Refresh 2024</span>
+              </div>
             </div>
-          )}
+          </div>
+        </div>
+        <div className="space-y-3">
+          <span className="text-[10px] uppercase tracking-widest text-slate-500 font-bold px-4">Filters</span>
+          <div className="flex flex-wrap gap-2 px-2">
+            <span className="bg-secondary-container/30 text-on-secondary-container text-[11px] px-3 py-1 rounded-full border border-outline-variant/10">Web3</span>
+            <span className="bg-secondary-container/30 text-on-secondary-container text-[11px] px-3 py-1 rounded-full border border-outline-variant/10">AI</span>
+            <span className="bg-secondary-container/30 text-on-secondary-container text-[11px] px-3 py-1 rounded-full border border-outline-variant/10">Ethics</span>
+            <button className="text-primary text-[11px] px-3 py-1 font-bold">+ More Filters</button>
+          </div>
+        </div>
+        <div className="mt-auto border-t border-white/5 pt-4">
+          <button className="w-full flex items-center gap-3 px-4 py-3 text-slate-400 bg-surface-container-low rounded-lg hover:text-white transition-colors">
+            <span className="material-symbols-outlined" data-icon="chat_bubble">chat_bubble</span>
+            <span className="text-xs uppercase tracking-widest font-bold">Quick Chat</span>
+          </button>
+        </div>
+      </aside>
+
+      {/* Main Content: Feed */}
+      <main className="flex-1 py-8 space-y-12">
+        {/* Create Post (Brief) */}
+        <div className="glass-card rounded-xl p-6 border border-outline-variant/10">
+          <div className="flex gap-4">
+            <img className="w-12 h-12 rounded-full object-cover" data-alt="professional male portrait with soft studio lighting and neutral background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDDh0Lj7HrfJtHJXEiE82UNKci_rW4-UgtaCZ6MR5X3CgWwgI4ERFAsp08a6qJ-Pyz0Ds-gGHWOmqbkF8dhmzNRdKwWhu1XXigA7vqrQjDtOpYNqkn_H629S-qINGRFN1XiQ-dFpXHe0JZoe0V0LW4mi5MYT6xhRsDEWrADL1aBuarCwacGTLfY4G6vQbzpoToxcvdBA-jOdlBd2515fNZCaKZrBU0y-tWYUyUuSg22l-VTb7S3eRwUpFm7DEaG5TuPFLafrPrAX1Q" alt="User Avatar" />
+            <div className="flex-1 bg-surface-container-lowest rounded-lg px-4 py-3 text-slate-500 text-sm flex items-center cursor-pointer hover:bg-surface-variant/30 transition-colors">
+              Share a breakthrough or project...
+            </div>
+          </div>
         </div>
 
-        {/* Category filter chips */}
-        <div className="flex flex-wrap justify-center gap-3 mt-10">
-          {CATEGORIES.map(cat => {
-            const isActive = activeCategories.has(cat);
-            return (
-              <button
-                key={cat}
-                onClick={() => toggleCategory(cat)}
-                className={`px-6 py-2 rounded-full text-sm font-semibold transition-all active:scale-95 border ${
-                  isActive
-                    ? 'bg-primary border-primary text-white shadow-glow'
-                    : 'border-border text-gray-400 hover:text-white hover:border-primary/40 hover:bg-primary/5'
-                }`}
-              >
-                {cat}
-              </button>
-            );
-          })}
-          {/* Clear all filters */}
-          {isFiltering && (
-            <button
-              onClick={() => { setActiveCategories(new Set()); clearSearch(); }}
-              className="px-4 py-2 rounded-full text-sm font-semibold border border-red-500/30 text-red-400 hover:bg-red-500/10 transition-all flex items-center gap-1"
-            >
-              <span className="material-symbols-outlined text-sm">filter_alt_off</span>
-              Clear
-            </button>
-          )}
-        </div>
-      </section>
+        {/* Feed Section */}
+        <div className="space-y-12">
+          {/* Project Post */}
+          <article className="glass-card rounded-xl overflow-hidden border border-outline-variant/10 transition-transform duration-300 hover:scale-[1.01]">
+            <div className="p-6 space-y-4">
+              <div className="flex justify-between items-start">
+                <div className="flex gap-3">
+                  <div className="w-10 h-10 bg-primary-container rounded flex items-center justify-center">
+                    <span className="material-symbols-outlined text-white" data-icon="deployed_code">deployed_code</span>
+                  </div>
+                  <div>
+                    <h3 className="font-headline font-bold text-lg leading-none tracking-tight">NeuralLink Protocol</h3>
+                    <p className="text-xs text-slate-500 mt-1">Strategic Mission • 2h ago</p>
+                  </div>
+                </div>
+                <button className="material-symbols-outlined text-slate-400">more_horiz</button>
+              </div>
+              <p className="text-on-surface-variant text-sm leading-relaxed">
+                We're officially opening the alpha phase for the NeuralLink bridge. A decentralized infrastructure for cross-chain identity verification using zero-knowledge proofs. Seeking contributors for the consensus layer.
+              </p>
+              <div className="aspect-video w-full rounded-lg overflow-hidden bg-surface-container-lowest">
+                <img className="w-full h-full object-cover" data-alt="abstract digital visualization of blockchain network with glowing blue nodes and interconnected lines" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBkNvWPQA2Rfu5imhFlOM9BmOHsyW50avrn0cBuHKyLSMI3WD5k174mBzVQzy6coZ_DYXrfqUT0inF2wibXjjhJ1mVqKvrSy5SZiCYpiJMF--1bbA8NfiJnoRFfSTa_LlJ82tfZqmSHBe0-iI18gWQhXfJivxJtUiyufRfNKEGEWd8mTvDHk17eciHIVsNgOv8UG_pUiODDyRn_pK8hTq4TThlKPR_AypmDJBd4hcnX20ARf_UT7PBA2W7cMsqUjFLBY_Y81x0Fqsc" alt="NeuralLink Graphic" />
+              </div>
+              <div className="flex items-center justify-between pt-2">
+                <div className="flex gap-6">
+                  <button className="flex items-center gap-2 text-slate-400 hover:text-primary transition-colors">
+                    <span className="material-symbols-outlined text-[20px]" data-icon="thumb_up">thumb_up</span>
+                    <span className="text-xs font-bold uppercase tracking-tighter">142</span>
+                  </button>
+                  <button className="flex items-center gap-2 text-slate-400 hover:text-primary transition-colors">
+                    <span className="material-symbols-outlined text-[20px]" data-icon="chat_bubble">chat_bubble</span>
+                    <span className="text-xs font-bold uppercase tracking-tighter">24</span>
+                  </button>
+                  <button className="flex items-center gap-2 text-slate-400 hover:text-primary transition-colors">
+                    <span className="material-symbols-outlined text-[20px]" data-icon="share">share</span>
+                  </button>
+                </div>
+                <button 
+                  onClick={() => navigate('/projects/neural-link')}
+                  className="px-6 py-2 bg-primary text-on-primary font-headline font-bold text-xs tracking-widest uppercase rounded-lg hover:brightness-110 active:scale-95 transition-all">
+                  Explore
+                </button>
+              </div>
+            </div>
+          </article>
 
-      {/* ── Results ───────────────────────────────────────────────────────── */}
-      <section>
-        <div className="flex justify-between items-end mb-8">
-          <div>
-            <span className="text-[10px] uppercase tracking-[0.2em] font-bold text-primary mb-2 block font-display">
-              {isFiltering ? 'Filtered Results' : 'Curated for you'}
-            </span>
-            <h2 className="text-3xl font-display font-bold text-white tracking-tight">
-              {isFiltering
-                ? `${filteredProjects.length} Project${filteredProjects.length !== 1 ? 's' : ''} Found`
-                : 'Recommended Projects'}
-            </h2>
+          {/* General Post */}
+          <article className="glass-card rounded-xl overflow-hidden border border-outline-variant/10 transition-transform duration-300 hover:scale-[1.01]">
+            <div className="p-6 space-y-4">
+              <div className="flex justify-between items-start">
+                <div className="flex gap-3">
+                  <img className="w-10 h-10 rounded-full object-cover" data-alt="portrait of a professional woman with a warm smile in an office setting with natural lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAh2rTm_XzN-7zLBytk6YywTJhC1bbkGIM-YMFKxr_aNYW4ezCbstty9H5vcU45fONagfDiMjh3Lsc9cDpnE_qcVLHaq57Zkm1IPx62diiy3sTG9Fnjkr6RiZBut0CyuSB164ydjdw4aUcbZG_YmX-hVL32V1ajJ1vHhmonAv59b791zDczYORB4QmZ92Rri2o_-EZ09q-IJlphiICRuOeHtHQTzzZSnQGF-QqSZTk8imSy3jpmImtoyEZBuT_2xArXHwsPEbp8Mpw" alt="Elena Vance" />
+                  <div>
+                    <h3 className="font-headline font-bold text-lg leading-none tracking-tight">Elena Vance</h3>
+                    <p className="text-xs text-slate-500 mt-1">Lead Researcher • 5h ago</p>
+                  </div>
+                </div>
+                <button className="material-symbols-outlined text-slate-400">more_horiz</button>
+              </div>
+              <p className="text-on-surface-variant text-sm leading-relaxed">
+                Just finished reading the latest paper on ethical constraints in large language models. It's fascinating how the "Architectural Pulse" of our current systems dictates their limitations. Anyone up for a deep dive discussion on Discord tonight?
+              </p>
+              <div className="flex items-center gap-6 pt-2 border-t border-white/5 pt-4">
+                <button className="flex items-center gap-2 text-slate-400 hover:text-primary transition-colors">
+                  <span className="material-symbols-outlined text-[20px]" data-icon="thumb_up">thumb_up</span>
+                  <span className="text-xs font-bold uppercase tracking-tighter">89</span>
+                </button>
+                <button className="flex items-center gap-2 text-slate-400 hover:text-primary transition-colors">
+                  <span className="material-symbols-outlined text-[20px]" data-icon="chat_bubble">chat_bubble</span>
+                  <span className="text-xs font-bold uppercase tracking-tighter">12</span>
+                </button>
+                <button className="flex items-center gap-2 text-slate-400 hover:text-primary transition-colors">
+                  <span className="material-symbols-outlined text-[20px]" data-icon="share">share</span>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          {/* Project Post 2 (Bento Style) */}
+          <article className="glass-card rounded-xl overflow-hidden border border-outline-variant/10 transition-transform duration-300 hover:scale-[1.01]">
+            <div className="p-6 space-y-4">
+              <div className="flex justify-between items-start">
+                <div className="flex gap-3">
+                  <div className="w-10 h-10 bg-tertiary-container rounded flex items-center justify-center">
+                    <span className="material-symbols-outlined text-white" data-icon="eco">eco</span>
+                  </div>
+                  <div>
+                    <h3 className="font-headline font-bold text-lg leading-none tracking-tight">Terraform DAO</h3>
+                    <p className="text-xs text-slate-500 mt-1">Environmental Op • 12h ago</p>
+                  </div>
+                </div>
+                <button className="material-symbols-outlined text-slate-400">more_horiz</button>
+              </div>
+              <div className="grid grid-cols-2 gap-4">
+                <div className="space-y-4">
+                  <p className="text-on-surface-variant text-sm leading-relaxed">
+                    Launching the sustainable credits marketplace. Every transaction directly funds reforestation efforts in the Amazon basin. Join the green revolution.
+                  </p>
+                  <button 
+                    onClick={() => navigate('/projects/terraform-dao')}
+                    className="w-full px-6 py-3 bg-primary text-on-primary font-headline font-bold text-xs tracking-widest uppercase rounded-lg hover:brightness-110 active:scale-95 transition-all">
+                    Explore Mission
+                  </button>
+                </div>
+                <div className="rounded-lg overflow-hidden h-32 bg-surface-container-lowest">
+                  <img className="w-full h-full object-cover" data-alt="misty mountain peak at dawn with lush green forests and epic scale atmosphere" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBj-2Sm9kye3AQxEh1DcD3xAApQdhlfYjm8vbWCBeV4OzGFPcEWcZ5qpW5yeNRhDpum9kbutrG_uxTaU29PPs0tdBthjEfp37RRcf0dglH5d6vdESZgXd6AVrtZwOy1Bv-fRW-RM8EKwOtl4yswxN0tRAPnC-FQqsIEPrbfuRXiSZ2cD5QUDIxn5rH9EBNDlb-0fb8sLycCLOUs4AQwAMOmheR4IMey85M6SP8huiei_wz4bSeraDnwVbnkOMeAGOcJFX2kv66ENAE" alt="Terraform DAO Graphic" />
+                </div>
+              </div>
+              <div className="flex items-center gap-6 pt-2 border-t border-white/5 pt-4">
+                <button className="flex items-center gap-2 text-slate-400 hover:text-primary transition-colors">
+                  <span className="material-symbols-outlined text-[20px]" data-icon="thumb_up">thumb_up</span>
+                  <span className="text-xs font-bold uppercase tracking-tighter">512</span>
+                </button>
+                <button className="flex items-center gap-2 text-slate-400 hover:text-primary transition-colors">
+                  <span className="material-symbols-outlined text-[20px]" data-icon="chat_bubble">chat_bubble</span>
+                  <span className="text-xs font-bold uppercase tracking-tighter">45</span>
+                </button>
+                <button className="flex items-center gap-2 text-slate-400 hover:text-primary transition-colors">
+                  <span className="material-symbols-outlined text-[20px]" data-icon="share">share</span>
+                </button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </main>
+
+      {/* Right Sidebar: Trending */}
+      <aside className="hidden xl:flex flex-col sticky top-16 h-[calc(100vh-4rem)] w-80 p-6 space-y-8 bg-[#0E0E13] border-l border-white/5 overflow-y-auto">
+        <div className="space-y-6">
+          <h2 className="font-headline font-black text-xl text-primary tracking-tight">Trending&nbsp;</h2>
+          <div className="space-y-6">
+            <div className="group cursor-pointer">
+              <span className="text-[10px] text-slate-500 font-bold uppercase tracking-widest">Technology • Trending</span>
+              <h4 className="text-sm font-bold mt-1 group-hover:text-primary transition-colors">#QuantumResilience</h4>
+              <p className="text-[11px] text-slate-400 mt-1">4.2k Operatives discussing</p>
+            </div>
+            <div className="group cursor-pointer">
+              <span className="text-[10px] text-slate-500 font-bold uppercase tracking-widest">Ethics • High Engagement</span>
+              <h4 className="text-sm font-bold mt-1 group-hover:text-primary transition-colors">AI Consciousness Bill</h4>
+              <p className="text-[11px] text-slate-400 mt-1">2.1k active threads</p>
+            </div>
+            <div className="group cursor-pointer">
+              <span className="text-[10px] text-slate-500 font-bold uppercase tracking-widest">Projects • New Launch</span>
+              <h4 className="text-sm font-bold mt-1 group-hover:text-primary transition-colors">Stellar Link v2.0</h4>
+              <p className="text-[11px] text-slate-400 mt-1">843 missions initiated</p>
+            </div>
+            <div className="group cursor-pointer">
+              <span className="text-[10px] text-slate-500 font-bold uppercase tracking-widest">Global • Security</span>
+              <h4 className="text-sm font-bold mt-1 group-hover:text-primary transition-colors">Data Sovereign Protocol</h4>
+              <p className="text-[11px] text-slate-400 mt-1">1.5k contributors</p>
+            </div>
           </div>
-          {!isFiltering && (
-            <button
-              onClick={() => navigate('/search')}
-              className="text-sm font-semibold text-gray-400 hover:text-primary transition-colors flex items-center gap-2"
-            >
-              View All <span className="material-symbols-outlined text-sm">arrow_forward</span>
-            </button>
-          )}
+          <button className="w-full py-2 text-xs font-bold text-slate-500 hover:text-primary transition-colors text-left px-0">
+            Show More Trends
+          </button>
         </div>
 
-        {filteredProjects.length > 0 ? (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {filteredProjects.map(project => (
-              <ProjectCard key={project.title} {...project} />
-            ))}
+        <div className="p-4 glass-card rounded-lg border border-primary-container/20 space-y-3">
+          <h4 className="text-xs font-bold text-primary uppercase tracking-widest">Operative Update</h4>
+          <p className="text-[11px] text-on-surface-variant leading-relaxed">
+            Your profile has been viewed by 12 Strategic Leads in the last 24 hours. Consider updating your Mission Log.
+          </p>
+          <button className="text-[11px] font-bold text-white border-b border-white/20 pb-0.5">View Stats</button>
+        </div>
+
+        <footer className="mt-auto pt-8 border-t border-white/5 flex flex-col items-center justify-center space-y-4 w-full">
+          <div className="flex gap-4 font-['Manrope'] text-[10px] uppercase tracking-widest text-slate-600">
+            <a className="hover:text-[#1946B0] transition-colors" href="#">Privacy</a>
+            <a className="hover:text-[#1946B0] transition-colors" href="#">Terms</a>
+            <a className="hover:text-[#1946B0] transition-colors" href="#">Support</a>
           </div>
-        ) : (
-          /* Empty state */
-          <div className="flex flex-col items-center justify-center py-24 gap-4 text-center">
-            <span className="material-symbols-outlined text-6xl text-gray-700">search_off</span>
-            <h3 className="font-display font-bold text-xl text-gray-400">No projects match your filters</h3>
-            <p className="text-gray-600 text-sm max-w-sm">
-              Try adjusting your search term or removing a category filter.
-            </p>
-            <button
-              onClick={() => { setActiveCategories(new Set()); clearSearch(); }}
-              className="btn-primary mt-2"
-            >
-              Reset Filters
-            </button>
-          </div>
-        )}
-      </section>
+          <p className="font-['Manrope'] text-[10px] uppercase tracking-widest text-slate-600 opacity-80">© 2024 Stitch Community</p>
+        </footer>
+      </aside>
     </div>
   );
 };

@@ -1,9 +1,11 @@
-<!DOCTYPE html><html class="dark" lang="en"><head>
-<meta charset="utf-8">
-<meta content="width=device-width, initial-scale=1.0" name="viewport">
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&amp;family=Manrope:wght@200..800&amp;display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&amp;family=Manrope:wght@200..800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
 <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
 <script id="tailwind-config">
     tailwind.config = {
@@ -74,14 +76,11 @@
       font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
     }
     ::-webkit-scrollbar {
-      width: 4px;
+      display: none;
     }
-    ::-webkit-scrollbar-track {
-      background: #131318;
-    }
-    ::-webkit-scrollbar-thumb {
-      background: #2a292f;
-      border-radius: 10px;
+    * {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
     }
     .glass-card {
       background: rgba(42, 41, 47, 0.6);
@@ -89,7 +88,7 @@
     }
   </style>
 </head>
-<body class="bg-background text-on-background font-body selection:bg-primary-container selection:text-on-primary-container" data-mode="connect">
+<body class="bg-background text-on-background font-body selection:bg-primary-container selection:text-on-primary-container h-screen overflow-hidden flex flex-col" data-mode="connect">
 <!-- TopNavBar -->
 <nav class="bg-black font-body text-sm sticky top-0 z-50 border-b border-outline-variant/10 flex justify-between items-center h-16 w-full px-16">
 <div class="flex items-center gap-10">
@@ -120,14 +119,14 @@
 </a>
 </div>
 </nav>
-<div class="pt-16 max-w-[1440px] mx-auto flex gap-6 px-8 relative">
+<div class="flex-1 max-w-[1440px] w-full mx-auto flex gap-6 px-8 relative overflow-hidden py-4">
 <!-- Left Sidebar: Missions & Controls -->
-<aside class="hidden lg:flex flex-col sticky top-16 h-[calc(100vh-4rem)] w-64 p-4 space-y-6 bg-[#0E0E13] border-r border-white/5 overflow-y-auto">
+<aside class="hidden lg:flex flex-col h-full w-64 p-4 space-y-6 bg-[#0E0E13] border-r border-white/5 overflow-hidden">
 <div class="space-y-3">
 <a href="discover.html" class="w-full py-3 px-4 bg-primary-container text-white rounded-lg font-headline font-bold text-sm tracking-wide transition-all hover:brightness-110 active:scale-95 block text-center no-underline">
           Discover Projects</a>
 <button class="w-full py-3 px-4 border border-outline-variant/30 text-primary rounded-lg font-headline font-bold text-sm tracking-wide transition-all hover:bg-white/5 active:scale-95">
-          Initiate Project&nbsp;</button>
+          Initiate Project </button>
 </div>
 <div class="space-y-4">
 <div class="space-y-3 mt-4">
@@ -165,11 +164,11 @@
 </div>
 </aside>
 <!-- Main Content: Feed -->
-<main class="flex-1 py-8 space-y-12">
+<main class="flex-1 py-4 space-y-12 h-full overflow-y-auto">
 <!-- Create Post (Brief) -->
 <div class="glass-card rounded-xl p-6 border border-outline-variant/10">
 <div class="flex gap-4">
-<img class="w-12 h-12 rounded-full object-cover" data-alt="professional male portrait with soft studio lighting and neutral background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDDh0Lj7HrfJtHJXEiE82UNKci_rW4-UgtaCZ6MR5X3CgWwgI4ERFAsp08a6qJ-Pyz0Ds-gGHWOmqbkF8dhmzNRdKwWhu1XXigA7vqrQjDtOpYNqkn_H629S-qINGRFN1XiQ-dFpXHe0JZoe0V0LW4mi5MYT6xhRsDEWrADL1aBuarCwacGTLfY4G6vQbzpoToxcvdBA-jOdlBd2515fNZCaKZrBU0y-tWYUyUuSg22l-VTb7S3eRwUpFm7DEaG5TuPFLafrPrAX1Q">
+<img class="w-12 h-12 rounded-full object-cover" data-alt="professional male portrait with soft studio lighting and neutral background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDDh0Lj7HrfJtHJXEiE82UNKci_rW4-UgtaCZ6MR5X3CgWwgI4ERFAsp08a6qJ-Pyz0Ds-gGHWOmqbkF8dhmzNRdKwWhu1XXigA7vqrQjDtOpYNqkn_H629S-qINGRFN1XiQ-dFpXHe0JZoe0V0LW4mi5MYT6xhRsDEWrADL1aBuarCwacGTLfY4G6vQbzpoToxcvdBA-jOdlBd2515fNZCaKZrBU0y-tWYUyUuSg22l-VTb7S3eRwUpFm7DEaG5TuPFLafrPrAX1Q"/>
 <div class="flex-1 bg-surface-container-lowest rounded-lg px-4 py-3 text-slate-500 text-sm flex items-center cursor-pointer hover:bg-surface-variant/30 transition-colors">
             Share a breakthrough or project...
           </div>
@@ -196,7 +195,7 @@
               We're officially opening the alpha phase for the NeuralLink bridge. A decentralized infrastructure for cross-chain identity verification using zero-knowledge proofs. Seeking contributors for the consensus layer.
             </p>
 <div class="aspect-video w-full rounded-lg overflow-hidden bg-surface-container-lowest">
-<img class="w-full h-full object-cover" data-alt="abstract digital visualization of blockchain network with glowing blue nodes and interconnected lines" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBkNvWPQA2Rfu5imhFlOM9BmOHsyW50avrn0cBuHKyLSMI3WD5k174mBzVQzy6coZ_DYXrfqUT0inF2wibXjjhJ1mVqKvrSy5SZiCYpiJMF--1bbA8NfiJnoRFfSTa_LlJ82tfZqmSHBe0-iI18gWQhXfJivxJtUiyufRfNKEGEWd8mTvDHk17eciHIVsNgOv8UG_pUiODDyRn_pK8hTq4TThlKPR_AypmDJBd4hcnX20ARf_UT7PBA2W7cMsqUjFLBY_Y81x0Fqsc">
+<img class="w-full h-full object-cover" data-alt="abstract digital visualization of blockchain network with glowing blue nodes and interconnected lines" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBkNvWPQA2Rfu5imhFlOM9BmOHsyW50avrn0cBuHKyLSMI3WD5k174mBzVQzy6coZ_DYXrfqUT0inF2wibXjjhJ1mVqKvrSy5SZiCYpiJMF--1bbA8NfiJnoRFfSTa_LlJ82tfZqmSHBe0-iI18gWQhXfJivxJtUiyufRfNKEGEWd8mTvDHk17eciHIVsNgOv8UG_pUiODDyRn_pK8hTq4TThlKPR_AypmDJBd4hcnX20ARf_UT7PBA2W7cMsqUjFLBY_Y81x0Fqsc"/>
 </div>
 <div class="flex items-center justify-between pt-2">
 <div class="flex gap-6">
@@ -223,7 +222,7 @@
 <div class="p-6 space-y-4">
 <div class="flex justify-between items-start">
 <div class="flex gap-3">
-<img class="w-10 h-10 rounded-full object-cover" data-alt="portrait of a professional woman with a warm smile in an office setting with natural lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAh2rTm_XzN-7zLBytk6YywTJhC1bbkGIM-YMFKxr_aNYW4ezCbstty9H5vcU45fONagfDiMjh3Lsc9cDpnE_qcVLHaq57Zkm1IPx62diiy3sTG9Fnjkr6RiZBut0CyuSB164ydjdw4aUcbZG_YmX-hVL32V1ajJ1vHhmonAv59b791zDczYORB4QmZ92Rri2o_-EZ09q-IJlphiICRuOeHtHQTzzZSnQGF-QqSZTk8imSy3jpmImtoyEZBuT_2xArXHwsPEbp8Mpw">
+<img class="w-10 h-10 rounded-full object-cover" data-alt="portrait of a professional woman with a warm smile in an office setting with natural lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAh2rTm_XzN-7zLBytk6YywTJhC1bbkGIM-YMFKxr_aNYW4ezCbstty9H5vcU45fONagfDiMjh3Lsc9cDpnE_qcVLHaq57Zkm1IPx62diiy3sTG9Fnjkr6RiZBut0CyuSB164ydjdw4aUcbZG_YmX-hVL32V1ajJ1vHhmonAv59b791zDczYORB4QmZ92Rri2o_-EZ09q-IJlphiICRuOeHtHQTzzZSnQGF-QqSZTk8imSy3jpmImtoyEZBuT_2xArXHwsPEbp8Mpw"/>
 <div>
 <h3 class="font-headline font-bold text-lg leading-none tracking-tight">Elena Vance</h3>
 <p class="text-xs text-slate-500 mt-1">Lead Researcher • 5h ago</p>
@@ -274,7 +273,7 @@
                     </a>
 </div>
 <div class="rounded-lg overflow-hidden h-32 bg-surface-container-lowest">
-<img class="w-full h-full object-cover" data-alt="misty mountain peak at dawn with lush green forests and epic scale atmosphere" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBj-2Sm9kye3AQxEh1DcD3xAApQdhlfYjm8vbWCBeV4OzGFPcEWcZ5qpW5yeNRhDpum9kbutrG_uxTaU29PPs0tdBthjEfp37RRcf0dglH5d6vdESZgXd6AVrtZwOy1Bv-fRW-RM8EKwOtl4yswxN0tRAPnC-FQqsIEPrbfuRXiSZ2cD5QUDIxn5rH9EBNDlb-0fb8sLycCLOUs4AQwAMOmheR4IMey85M6SP8huiei_wz4bSeraDnwVbnkOMeAGOcJFX2kv66ENAE">
+<img class="w-full h-full object-cover" data-alt="misty mountain peak at dawn with lush green forests and epic scale atmosphere" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBj-2Sm9kye3AQxEh1DcD3xAApQdhlfYjm8vbWCBeV4OzGFPcEWcZ5qpW5yeNRhDpum9kbutrG_uxTaU29PPs0tdBthjEfp37RRcf0dglH5d6vdESZgXd6AVrtZwOy1Bv-fRW-RM8EKwOtl4yswxN0tRAPnC-FQqsIEPrbfuRXiSZ2cD5QUDIxn5rH9EBNDlb-0fb8sLycCLOUs4AQwAMOmheR4IMey85M6SP8huiei_wz4bSeraDnwVbnkOMeAGOcJFX2kv66ENAE"/>
 </div>
 </div>
 <div class="flex items-center gap-6 pt-2 border-t border-white/5 pt-4">
@@ -295,9 +294,9 @@
 </div>
 </main>
 <!-- Right Sidebar: Trending -->
-<aside class="hidden xl:flex flex-col sticky top-16 h-[calc(100vh-4rem)] w-80 p-6 space-y-8 bg-[#0E0E13] border-l border-white/5 overflow-y-auto">
+<aside class="hidden xl:flex flex-col h-full w-80 p-6 space-y-8 bg-[#0E0E13] border-l border-white/5 overflow-y-auto">
 <div class="space-y-6">
-<h2 class="font-headline font-black text-xl text-primary tracking-tight">Trending&nbsp;</h2>
+<h2 class="font-headline font-black text-xl text-primary tracking-tight">Trending </h2>
 <div class="space-y-6">
 <div class="group cursor-pointer">
 <span class="text-[10px] text-slate-500 font-bold uppercase tracking-widest">Technology • Trending</span>
@@ -324,13 +323,29 @@
           Show More Trends
         </button>
 </div>
-<div class="p-4 glass-card rounded-lg border border-primary-container/20 space-y-3">
-<h4 class="text-xs font-bold text-primary uppercase tracking-widest">Operative Update</h4>
-<p class="text-[11px] text-on-surface-variant leading-relaxed">
-          Your profile has been viewed by 12 Strategic Leads in the last 24 hours. Consider updating your Mission Log.
-        </p>
-<button class="text-[11px] font-bold text-white border-b border-white/20 pb-0.5">View Stats</button>
+<div class="p-4 glass-card rounded-lg border border-primary-container/20 space-y-3"><div class="flex justify-between items-center mb-4">
+<h4 class="text-xs font-bold text-primary uppercase tracking-widest">Your Log</h4>
+<a class="text-[10px] text-slate-500 hover:text-primary transition-colors flex items-center gap-0.5" href="#">View All <span class="text-[8px]">↗</span></a>
 </div>
+<div class="space-y-3">
+<div class="flex items-center gap-3">
+<div class="w-4 h-4 rounded-full border border-primary flex items-center justify-center bg-[#1946b0]">
+<span class="material-symbols-outlined text-[12px] text-white font-bold">check</span>
+</div>
+<span class="text-xs text-slate-500 line-through">Review NeuralLink consensus layer</span>
+</div>
+<div class="flex items-center gap-3">
+<div class="w-4 h-4 rounded-full border border-white/30"></div>
+<span class="text-xs text-white">Update Terraform mission log</span>
+</div>
+<div class="flex items-center gap-3">
+<div class="w-4 h-4 rounded-full border border-white/30"></div>
+<span class="text-xs text-white">Discord community deep dive</span>
+</div>
+</div>
+<div class="mt-4 pt-4 border-t border-white/5">
+<input class="w-full bg-transparent border-none p-0 text-[11px] text-slate-500 placeholder:text-slate-600 focus:ring-0 cursor-text" placeholder="+ Add new task..." type="text"/>
+</div></div>
 <footer class="mt-auto pt-8 border-t border-white/5 flex flex-col items-center justify-center space-y-4 w-full">
 <div class="flex gap-4 font-['Manrope'] text-[10px] uppercase tracking-widest text-slate-600">
 <a class="hover:text-[#1946B0] transition-colors" href="#">Privacy</a>
@@ -349,6 +364,4 @@
 <button class="material-symbols-outlined text-slate-400" data-icon="notifications">notifications</button>
 <button class="material-symbols-outlined text-slate-400" data-icon="person">person</button>
 </nav>
-
-
 </body></html>
