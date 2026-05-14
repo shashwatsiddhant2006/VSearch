@@ -1,8 +1,11 @@
-import React from 'react';
+import React, { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import SkillTag from '../components/SkillTag';
 import ProjectCard from '../components/ProjectCard';
 
 const PublicProfile = () => {
+  const navigate = useNavigate();
+  const [following, setFollowing] = useState(false);
   const skills = ['React', 'Node.js', 'C++', 'Python', 'Gemini API'];
   const projects = [
     {
@@ -35,18 +38,18 @@ const PublicProfile = () => {
             <h1 className="text-4xl font-display font-bold">Anushka Srivastava</h1>
             <p className="text-gray-400 max-w-md">First-year B.Tech CSE student building AI-powered web applications.</p>
             <div className="flex justify-center md:justify-start gap-4 mt-4">
-              {['code', 'link', 'terminal'].map(icon => (
-                <button key={icon} className="w-10 h-10 rounded-full bg-surface/50 border border-border flex items-center justify-center text-gray-400 hover:text-primary transition-colors">
+              {[{ icon: 'code', url: 'https://github.com' }, { icon: 'link', url: '#' }, { icon: 'terminal', url: '#' }].map(({ icon, url }) => (
+                <a key={icon} href={url} target="_blank" rel="noopener noreferrer" className="w-10 h-10 rounded-full bg-surface/50 border border-border flex items-center justify-center text-gray-400 hover:text-primary transition-colors">
                   <span className="material-symbols-outlined text-xl">{icon}</span>
-                </button>
+                </a>
               ))}
             </div>
           </div>
         </div>
         
         <div className="flex gap-4 z-10 w-full md:w-auto">
-          <button className="flex-1 md:flex-none btn-secondary">Follow</button>
-          <button className="flex-1 md:flex-none btn-primary">Message</button>
+          <button onClick={() => setFollowing(f => !f)} className={`flex-1 md:flex-none ${following ? 'btn-primary' : 'btn-secondary'}`}>{following ? 'Following' : 'Follow'}</button>
+          <button onClick={() => navigate("/community")} className="flex-1 md:flex-none btn-primary">Message</button>
         </div>
 
         {/* Decorative Glow */}

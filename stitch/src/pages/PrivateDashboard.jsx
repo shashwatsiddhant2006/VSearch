@@ -1,8 +1,10 @@
 import React, { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import SkillTag from '../components/SkillTag';
 import ProjectCard from '../components/ProjectCard';
 
 const PrivateDashboard = () => {
+  const navigate = useNavigate();
   const [activeTab, setActiveTab] = useState('Live');
   const [skills, setSkills] = useState(['React', 'Node.js', 'C++', 'Python', 'Gemini API']);
 
@@ -62,7 +64,7 @@ const PrivateDashboard = () => {
             <p className="text-gray-400 mt-2">First-year B.Tech CSE student building AI-powered web applications.</p>
           </div>
         </div>
-        <button className="btn-primary">Edit Profile</button>
+        <button onClick={() => navigate("/onboarding/details")} className="btn-primary">Edit Profile</button>
       </section>
 
       {/* Analytics */}

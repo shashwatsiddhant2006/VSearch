@@ -1,4 +1,5 @@
 import React, { useState, useRef } from 'react';
+import { useNavigate } from 'react-router-dom';
 
 /* ── Reusable Tag Input ─────────────────────────────────────────── */
 const TagInput = ({ tags, setTags, placeholder }) => {
@@ -84,6 +85,8 @@ const selectCls = inputCls + " appearance-none cursor-pointer";
 
 /* ── Main Component ─────────────────────────────────────────────── */
 const InitiateProject = () => {
+  const navigate = useNavigate();
+
   /* Core Identity */
   const [coverPreview, setCoverPreview] = useState(null);
   const [dragOver, setDragOver] = useState(false);
@@ -416,12 +419,14 @@ const InitiateProject = () => {
           <div className="flex items-center gap-3 ml-auto">
             <button
               type="button"
+              onClick={() => navigate("/projects")}
               className="px-6 py-2.5 rounded-xl border border-[#434653]/60 text-gray-300 text-sm font-semibold font-[Space_Grotesk] hover:border-gray-400 hover:text-white hover:bg-white/5 transition-all active:scale-95"
             >
               Save as Draft
             </button>
             <button
               type="button"
+              onClick={() => navigate("/projects")}
               className="px-8 py-2.5 rounded-xl bg-[#1946b0] text-white text-sm font-bold font-[Space_Grotesk] hover:bg-[#2255cc] transition-all active:scale-95 shadow-[0_0_20px_rgba(25,70,176,0.4)] hover:shadow-[0_0_30px_rgba(25,70,176,0.6)] flex items-center gap-2"
             >
               <span className="material-symbols-outlined" style={{ fontSize: '18px' }}>rocket_launch</span>
