@@ -1,3 +1,11 @@
+import DetailsPage from './pages/DetailsPage';
+import DiscoverPage from './pages/DiscoverPage';
+import HomepagePage from './pages/HomepagePage';
+import SiteIndexPage from './pages/SiteIndexPage';
+import ProfilePage from './pages/ProfilePage';
+import ProjectDescPage from './pages/ProjectDescPage';
+import RegisterPage from './pages/RegisterPage';
+import SelfProfilePage from './pages/SelfProfilePage';
 import React from 'react';
 import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
 import TopNavBar from './components/TopNavBar';
@@ -23,6 +31,14 @@ function App() {
 function AppShell() {
   return (
     <Routes>
+          <Route path="/converted-detailspage" element={<DetailsPage />} />
+          <Route path="/converted-discoverpage" element={<DiscoverPage />} />
+          <Route path="/converted-homepagepage" element={<HomepagePage />} />
+          <Route path="/converted-siteindexpage" element={<SiteIndexPage />} />
+          <Route path="/converted-profilepage" element={<ProfilePage />} />
+          <Route path="/converted-projectdescpage" element={<ProjectDescPage />} />
+          <Route path="/converted-registerpage" element={<RegisterPage />} />
+          <Route path="/converted-selfprofilepage" element={<SelfProfilePage />} />
       {/* ── Full-screen routes (own navbar baked in) ── */}
       <Route path="/profile/setup" element={<Onboarding />} />
       <Route path="/register" element={<Navigate to="/profile/setup" replace />} />
@@ -39,6 +55,14 @@ function StandardShell() {
       <TopNavBar />
       <main className="flex-grow">
         <Routes>
+          <Route path="/converted-detailspage" element={<DetailsPage />} />
+          <Route path="/converted-discoverpage" element={<DiscoverPage />} />
+          <Route path="/converted-homepagepage" element={<HomepagePage />} />
+          <Route path="/converted-siteindexpage" element={<SiteIndexPage />} />
+          <Route path="/converted-profilepage" element={<ProfilePage />} />
+          <Route path="/converted-projectdescpage" element={<ProjectDescPage />} />
+          <Route path="/converted-registerpage" element={<RegisterPage />} />
+          <Route path="/converted-selfprofilepage" element={<SelfProfilePage />} />
           <Route path="/" element={<Navigate to="/projects" replace />} />
           <Route path="/projects" element={<Dashboard />} />
           <Route path="/projects/new" element={<InitiateProject />} />
