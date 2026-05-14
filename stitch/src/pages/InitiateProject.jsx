@@ -21,7 +21,7 @@ const TagInput = ({ tags, setTags, placeholder }) => {
 
   return (
     <div
-      className="flex flex-wrap gap-2 p-3 rounded-xl border border-[#434653]/50 bg-[#131318] min-h-[48px] cursor-text focus-within:ring-2 focus-within:ring-[#1946b0] focus-within:border-[#1946b0] transition-all"
+      className="flex flex-wrap gap-2 p-3 rounded-xl border border-[#434653]/50 bg-[#0a0a0a] min-h-[48px] cursor-text focus-within:ring-2 focus-within:ring-[#1946b0] focus-within:border-[#1946b0] transition-all"
       onClick={() => inputRef.current?.focus()}
     >
       {tags.map((t) => (
@@ -62,7 +62,7 @@ const Toggle = ({ enabled, setEnabled, labelOn, labelOff }) => (
 
 /* ── Section Card ───────────────────────────────────────────────── */
 const Card = ({ title, icon, children }) => (
-  <div className="bg-[#1b1b20] border border-[#434653]/30 rounded-2xl p-6 md:p-8 space-y-6">
+  <div className="bg-[#111115] border border-[#434653]/30 rounded-2xl p-6 md:p-8 space-y-6">
     <div className="flex items-center gap-3 mb-2">
       <span className="material-symbols-outlined text-[#1946b0]" style={{ fontSize: '22px' }}>{icon}</span>
       <h2 className="text-lg font-bold text-white font-[Space_Grotesk] tracking-tight">{title}</h2>
@@ -80,7 +80,7 @@ const Label = ({ children, optional }) => (
 );
 
 /* ── Input styles ───────────────────────────────────────────────── */
-const inputCls = "w-full bg-[#131318] border border-[#434653]/50 rounded-xl px-4 py-3 text-white text-sm font-[Manrope] placeholder:text-gray-600 focus:outline-none focus:ring-2 focus:ring-[#1946b0] focus:border-[#1946b0] transition-all";
+const inputCls = "w-full bg-[#0a0a0a] border border-[#434653]/50 rounded-xl px-4 py-3 text-white text-sm font-[Manrope] placeholder:text-gray-600 focus:outline-none focus:ring-2 focus:ring-[#1946b0] focus:border-[#1946b0] transition-all";
 const selectCls = inputCls + " appearance-none cursor-pointer";
 
 /* ── Main Component ─────────────────────────────────────────────── */
@@ -112,7 +112,7 @@ const InitiateProject = () => {
   /* Academic */
   const [department, setDepartment] = useState('');
   const [mentor, setMentor] = useState('');
-  const [status, setStatus] = useState('');
+  const [status, setStatus] = useState('Ideation');
   const [github, setGithub] = useState('');
   const [demo, setDemo] = useState('');
   const [isPublic, setIsPublic] = useState(true);
@@ -125,13 +125,30 @@ const InitiateProject = () => {
   const onDrop = (e) => { e.preventDefault(); setDragOver(false); handleFile(e.dataTransfer.files[0]); };
 
   const DIFFICULTIES = ['Beginner', 'Intermediate', 'Advanced'];
+  
+  const COMMITMENT_OPTIONS = [
+    { val: '< 5 hours/week', label: '< 5 hours/week (Light Contribution)' },
+    { val: '5 - 15 hours/week', label: '5 - 15 hours/week (Part-Time Contribution)' },
+    { val: '15 - 30 hours/week', label: '15 - 30 hours/week (Core Contributor)' },
+    { val: '30+ hours/week', label: '30+ hours/week (Full-Time Commitment)' }
+  ];
+
+  const STATUS_NODES = ['Ideation', 'Active', 'Completed', 'On Hold'];
+  const getProgressWidth = () => {
+    const idx = STATUS_NODES.indexOf(status);
+    if (idx === -1 || idx === 0) return '15%';
+    if (idx === 1) return '50%';
+    if (idx === 2) return '85%';
+    return '100%';
+  };
 
   return (
-    <div className="min-h-screen bg-[#131318] pb-32">
-      <div className="max-w-4xl mx-auto px-4 md:px-8 py-12 space-y-8">
+    <div className="min-h-screen bg-[#0a0a0a] pb-32">
+      {/* Global Header integration can be assumed handled by layout but included as spacing context */}
+      <div className="max-w-5xl mx-auto px-4 md:px-8 py-12 space-y-12">
 
         {/* ── Page Header ────────────────────────────────────────── */}
-        <div className="text-center mb-12">
+        <div className="text-center mb-16">
           <p className="text-xs font-bold uppercase tracking-[0.25em] text-[#1946b0] font-[Space_Grotesk] mb-3">New Project</p>
           <h1 className="text-5xl md:text-6xl font-black text-white font-[Space_Grotesk] tracking-tighter leading-tight mb-4">
             Initiate a Project
@@ -184,7 +201,10 @@ const InitiateProject = () => {
 
           {/* Tagline */}
           <div>
-            <Label>Tagline <span className="text-gray-600 text-xs font-normal font-[Manrope]">{tagline.length}/60</span></Label>
+            <div className="flex justify-between items-center mb-1.5">
+              <label className="block text-sm font-semibold text-gray-300 font-[Space_Grotesk]">Tagline</label>
+              <span className="text-gray-600 text-xs font-normal font-[Manrope]">{tagline.length}/60</span>
+            </div>
             <input type="text" value={tagline} onChange={(e) => setTagline(e.target.value.slice(0, 60))}
               placeholder="One punchy line that sells your project." className={inputCls} />
           </div>
@@ -284,8 +304,8 @@ const InitiateProject = () => {
             <div className="relative">
               <select value={commitment} onChange={(e) => setCommitment(e.target.value)} className={selectCls}>
                 <option value="" disabled>Select commitment…</option>
-                {['Casual', 'Part-time', 'Full-time'].map((c) => (
-                  <option key={c} value={c}>{c}</option>
+                {COMMITMENT_OPTIONS.map((c) => (
+                  <option key={c.val} value={c.val}>{c.label}</option>
                 ))}
               </select>
               <span className="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 text-gray-500 pointer-events-none" style={{ fontSize: '18px' }}>expand_more</span>
@@ -295,7 +315,7 @@ const InitiateProject = () => {
           {/* Application Required */}
           <div>
             <Label>Application Mode</Label>
-            <div className="flex items-center gap-4 p-4 rounded-xl bg-[#131318] border border-[#434653]/30">
+            <div className="flex items-center gap-4 p-4 rounded-xl bg-[#0a0a0a] border border-[#434653]/30">
               <span className="material-symbols-outlined text-gray-500" style={{ fontSize: '20px' }}>
                 {applicationRequired ? 'assignment' : 'meeting_room'}
               </span>
@@ -352,17 +372,31 @@ const InitiateProject = () => {
             </div>
           </div>
 
-          {/* Project Status */}
-          <div>
-            <Label>Project Status</Label>
-            <div className="relative">
-              <select value={status} onChange={(e) => setStatus(e.target.value)} className={selectCls}>
-                <option value="" disabled>Select status…</option>
-                {['Ideation', 'Active', 'Completed', 'On Hold'].map((s) => (
-                  <option key={s} value={s}>{s}</option>
-                ))}
-              </select>
-              <span className="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 text-gray-500 pointer-events-none" style={{ fontSize: '18px' }}>expand_more</span>
+          {/* Project Trajectory Timeline */}
+          <div className="space-y-4 pt-2 pb-6">
+            <Label>Project Trajectory</Label>
+            <div className="relative flex items-center justify-between w-full px-4">
+              {/* Connecting Line */}
+              <div className="absolute left-4 right-4 top-1/2 -translate-y-1/2 h-0.5 bg-[#434653]/40 z-0"></div>
+              <div 
+                className="absolute left-4 top-1/2 -translate-y-1/2 h-0.5 bg-[#1946b0] z-0 shadow-[0_0_8px_rgba(25,70,176,0.6)] transition-all duration-500"
+                style={{ width: getProgressWidth() }}
+              ></div>
+              
+              {/* Nodes */}
+              {STATUS_NODES.map((node) => {
+                const isActive = status === node;
+                const isPast = STATUS_NODES.indexOf(node) < STATUS_NODES.indexOf(status);
+                
+                return (
+                  <div key={node} onClick={() => setStatus(node)} className="relative z-10 flex flex-col items-center gap-2 cursor-pointer group">
+                    <div className={`w-4 h-4 rounded-full transition-all relative ${isActive || isPast ? 'bg-[#1946b0] shadow-[0_0_12px_rgba(25,70,176,0.8)] border-2 border-[#111115]' : 'bg-[#131318] border-2 border-[#434653] group-hover:border-[#1946b0]'}`}>
+                      {isActive && <div className="absolute inset-0 rounded-full bg-white opacity-20"></div>}
+                    </div>
+                    <span className={`text-xs font-semibold font-[Space_Grotesk] absolute -bottom-7 whitespace-nowrap transition-colors ${isActive ? 'text-white font-bold' : 'text-gray-500 group-hover:text-gray-300'}`}>{node}</span>
+                  </div>
+                );
+              })}
             </div>
           </div>
 
@@ -386,7 +420,7 @@ const InitiateProject = () => {
           {/* Visibility */}
           <div>
             <Label>Visibility</Label>
-            <div className="flex items-center gap-4 p-4 rounded-xl bg-[#131318] border border-[#434653]/30">
+            <div className="flex items-center gap-4 p-4 rounded-xl bg-[#0a0a0a] border border-[#434653]/30">
               <span className="material-symbols-outlined text-gray-500" style={{ fontSize: '20px' }}>
                 {isPublic ? 'public' : 'lock'}
               </span>
@@ -411,8 +445,8 @@ const InitiateProject = () => {
 
       {/* ── Sticky Footer Actions ──────────────────────────────────── */}
       <div className="fixed bottom-0 left-0 right-0 z-50">
-        <div className="absolute inset-0 bg-[#131318]/80 backdrop-blur-xl border-t border-[#434653]/30" />
-        <div className="relative max-w-4xl mx-auto px-4 md:px-8 py-4 flex items-center justify-between gap-4">
+        <div className="absolute inset-0 bg-[#0a0a0a]/80 backdrop-blur-xl border-t border-[#434653]/30" />
+        <div className="relative max-w-5xl mx-auto px-4 md:px-8 py-4 flex items-center justify-between gap-4">
           <p className="text-xs text-gray-600 font-[Manrope] hidden md:block">
             All changes are auto-saved as a draft.
           </p>
