@@ -482,17 +482,18 @@ export default function HomepagePage() {
                     <span className="material-symbols-outlined text-[14px]">content_copy</span>
                   </button>
                 </div>
-                <div className="p-4 font-mono overflow-x-auto text-slate-300 leading-relaxed whitespace-pre">
-<span className="text-[#ff7b72]">export const</span> authMachine = setup({
-  types: { context: {} <span className="text-[#ff7b72]">as</span> AuthContext },
+                <pre className="p-4 font-mono overflow-x-auto text-slate-300 leading-relaxed whitespace-pre">
+{`export const authMachine = setup({
+  types: { context: {} },
   guards: {
-    isTokenValid: ({ context }) => <span className="text-[#79c0ff]">validateToken</span>(context.token),
+    isTokenValid: ({ context }) => validateToken(context.token),
   }
 }).createMachine({
-  id: <span className="text-[#a5d6ff]">'auth'</span>,
-  initial: <span className="text-[#a5d6ff]">'checking'</span>,
-  <span className="text-[#8b949e]">/* State definitions here */</span>
-});</div>
+  id: 'auth',
+  initial: 'checking',
+  /* State definitions here */
+});`}
+                </pre>
               </div>
               
               {/*  1-Click Task Creation Button  */}
